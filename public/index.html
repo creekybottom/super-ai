@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Feedback Loop</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>AI Feedback Loop</h1>
+      <p class="subtitle">Multi-AI collaborative response refinement</p>
+    </header>
+
+    <main>
+      <section class="input-section">
+        <label for="task-input">Enter your task or question:</label>
+        <textarea
+          id="task-input"
+          placeholder="Describe what you'd like help with..."
+          rows="4"
+        ></textarea>
+        <button id="submit-btn" onclick="submitTask()">
+          <span class="btn-text">Process with AI Feedback Loop</span>
+          <span class="btn-loading" style="display: none;">Processing...</span>
+        </button>
+      </section>
+
+      <section id="pipeline-section" class="pipeline-section" style="display: none;">
+        <h2>Processing Pipeline</h2>
+
+        <div class="pipeline-steps">
+          <!-- Step 1: Claude Initial -->
+          <div class="step" id="step-claude-initial">
+            <div class="step-header">
+              <div class="step-indicator">
+                <span class="step-number">1</span>
+                <span class="step-status"></span>
+              </div>
+              <div class="step-info">
+                <h3>Claude - Initial Response</h3>
+                <p class="step-description">Processing your task...</p>
+              </div>
+              <button class="toggle-btn" onclick="toggleStep('claude-initial')">Show</button>
+            </div>
+            <div class="step-content" id="content-claude-initial"></div>
+          </div>
+
+          <!-- Step 2: Gemini Feedback -->
+          <div class="step" id="step-gemini-feedback">
+            <div class="step-header">
+              <div class="step-indicator">
+                <span class="step-number">2</span>
+                <span class="step-status"></span>
+              </div>
+              <div class="step-info">
+                <h3>Gemini - Feedback</h3>
+                <p class="step-description">Reviewing Claude's response...</p>
+              </div>
+              <button class="toggle-btn" onclick="toggleStep('gemini-feedback')">Show</button>
+            </div>
+            <div class="step-content" id="content-gemini-feedback"></div>
+          </div>
+
+          <!-- Step 3: Claude Revision 1 -->
+          <div class="step" id="step-claude-revision1">
+            <div class="step-header">
+              <div class="step-indicator">
+                <span class="step-number">3</span>
+                <span class="step-status"></span>
+              </div>
+              <div class="step-info">
+                <h3>Claude - First Revision</h3>
+                <p class="step-description">Incorporating Gemini's feedback...</p>
+              </div>
+              <button class="toggle-btn" onclick="toggleStep('claude-revision1')">Show</button>
+            </div>
+            <div class="step-content" id="content-claude-revision1"></div>
+          </div>
+
+          <!-- Step 4: ChatGPT Feedback -->
+          <div class="step" id="step-chatgpt-feedback">
+            <div class="step-header">
+              <div class="step-indicator">
+                <span class="step-number">4</span>
+                <span class="step-status"></span>
+              </div>
+              <div class="step-info">
+                <h3>ChatGPT - Feedback</h3>
+                <p class="step-description">Reviewing revised response...</p>
+              </div>
+              <button class="toggle-btn" onclick="toggleStep('chatgpt-feedback')">Show</button>
+            </div>
+            <div class="step-content" id="content-chatgpt-feedback"></div>
+          </div>
+
+          <!-- Step 5: Claude Final -->
+          <div class="step" id="step-claude-final">
+            <div class="step-header">
+              <div class="step-indicator">
+                <span class="step-number">5</span>
+                <span class="step-status"></span>
+              </div>
+              <div class="step-info">
+                <h3>Claude - Final Response</h3>
+                <p class="step-description">Creating polished final response...</p>
+              </div>
+              <button class="toggle-btn" onclick="toggleStep('claude-final')">Show</button>
+            </div>
+            <div class="step-content" id="content-claude-final"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="result-section" class="result-section" style="display: none;">
+        <h2>Final Response</h2>
+        <div id="final-response" class="final-response"></div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Powered by Claude, Gemini, and ChatGPT</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
